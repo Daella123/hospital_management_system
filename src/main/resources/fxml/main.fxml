@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.daella.hospital.controller.MainController"
+            style="-fx-background-color: #1a1d2e;">
+
+    <!-- Sidebar Navigation -->
+    <left>
+        <VBox spacing="0" style="-fx-background-color: #12152a; -fx-pref-width: 220;">
+            <!-- Logo -->
+            <Label text="🏥 HMS" style="-fx-text-fill: #4fc3f7; -fx-font-size: 22; -fx-font-weight: bold; -fx-padding: 24 20 10 20;"/>
+            <Label text="Hospital Management" style="-fx-text-fill: #6b7490; -fx-font-size: 11; -fx-padding: 0 20 24 20;"/>
+            <Separator style="-fx-background-color: #2a2f4a;"/>
+
+            <!-- Nav Buttons -->
+            <Button fx:id="btnDashboard"   text="📊  Dashboard"    onAction="#showDashboard"   maxWidth="Infinity" style="-fx-background-color: #1e2235; -fx-text-fill: #a0aec0; -fx-font-size: 13; -fx-padding: 14 20; -fx-alignment: CENTER_LEFT; -fx-cursor: hand; -fx-border-color: transparent;"/>
+            <Button fx:id="btnPatients"    text="👤  Patients"     onAction="#showPatients"    maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: #a0aec0; -fx-font-size: 13; -fx-padding: 14 20; -fx-alignment: CENTER_LEFT; -fx-cursor: hand; -fx-border-color: transparent;"/>
+            <Button fx:id="btnDoctors"     text="🩺  Doctors"      onAction="#showDoctors"     maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: #a0aec0; -fx-font-size: 13; -fx-padding: 14 20; -fx-alignment: CENTER_LEFT; -fx-cursor: hand; -fx-border-color: transparent;"/>
+            <Button fx:id="btnAppointments" text="📅  Appointments" onAction="#showAppointments" maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: #a0aec0; -fx-font-size: 13; -fx-padding: 14 20; -fx-alignment: CENTER_LEFT; -fx-cursor: hand; -fx-border-color: transparent;"/>
+            <Button fx:id="btnPrescriptions" text="💊  Prescriptions" onAction="#showPrescriptions" maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: #a0aec0; -fx-font-size: 13; -fx-padding: 14 20; -fx-alignment: CENTER_LEFT; -fx-cursor: hand; -fx-border-color: transparent;"/>
+            <Button fx:id="btnInventory"   text="🏪  Inventory"    onAction="#showInventory"   maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: #a0aec0; -fx-font-size: 13; -fx-padding: 14 20; -fx-alignment: CENTER_LEFT; -fx-cursor: hand; -fx-border-color: transparent;"/>
+            <Button fx:id="btnReports"     text="📈  Reports"      onAction="#showReports"     maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: #a0aec0; -fx-font-size: 13; -fx-padding: 14 20; -fx-alignment: CENTER_LEFT; -fx-cursor: hand; -fx-border-color: transparent;"/>
+            <Button fx:id="btnAdmin"       text="⚙️  Admin Panel"  onAction="#showAdmin"       maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: #a0aec0; -fx-font-size: 13; -fx-padding: 14 20; -fx-alignment: CENTER_LEFT; -fx-cursor: hand; -fx-border-color: transparent;"/>
+
+            <Pane VBox.vgrow="ALWAYS"/>
+            <Label text="v1.0  |  hospital_db" style="-fx-text-fill: #3d4263; -fx-font-size: 10; -fx-padding: 12 20;"/>
+        </VBox>
+    </left>
+
+    <!-- Content Area -->
+    <center>
+        <StackPane fx:id="contentArea" style="-fx-background-color: #1a1d2e; -fx-padding: 24;"/>
+    </center>
+</BorderPane>

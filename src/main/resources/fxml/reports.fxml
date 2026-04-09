@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.daella.hospital.controller.ReportsController"
+      spacing="20" style="-fx-background-color: #1a1d2e;">
+
+    <Label text="📈 Reports &amp; Analytics" style="-fx-text-fill: #e2e8f0; -fx-font-size: 22; -fx-font-weight: bold;"/>
+
+    <!-- Stats Cards Row -->
+    <HBox spacing="16">
+        <VBox fx:id="cardPatients" spacing="4" style="-fx-background-color: #252840; -fx-padding: 20; -fx-border-radius: 10; -fx-background-radius: 10;" HBox.hgrow="ALWAYS">
+            <Label text="Total Patients" style="-fx-text-fill: #6b7490; -fx-font-size: 12;"/>
+            <Label fx:id="lblPatients" text="—" style="-fx-text-fill: #4fc3f7; -fx-font-size: 32; -fx-font-weight: bold;"/>
+        </VBox>
+        <VBox fx:id="cardDoctors" spacing="4" style="-fx-background-color: #252840; -fx-padding: 20; -fx-border-radius: 10; -fx-background-radius: 10;" HBox.hgrow="ALWAYS">
+            <Label text="Active Doctors" style="-fx-text-fill: #6b7490; -fx-font-size: 12;"/>
+            <Label fx:id="lblDoctors" text="—" style="-fx-text-fill: #81c784; -fx-font-size: 32; -fx-font-weight: bold;"/>
+        </VBox>
+        <VBox fx:id="cardAppts" spacing="4" style="-fx-background-color: #252840; -fx-padding: 20; -fx-border-radius: 10; -fx-background-radius: 10;" HBox.hgrow="ALWAYS">
+            <Label text="Total Appointments" style="-fx-text-fill: #6b7490; -fx-font-size: 12;"/>
+            <Label fx:id="lblAppts" text="—" style="-fx-text-fill: #ce93d8; -fx-font-size: 32; -fx-font-weight: bold;"/>
+        </VBox>
+        <VBox fx:id="cardInventory" spacing="4" style="-fx-background-color: #252840; -fx-padding: 20; -fx-border-radius: 10; -fx-background-radius: 10;" HBox.hgrow="ALWAYS">
+            <Label text="Low Stock Alerts" style="-fx-text-fill: #6b7490; -fx-font-size: 12;"/>
+            <Label fx:id="lblInventory" text="—" style="-fx-text-fill: #f6ad55; -fx-font-size: 32; -fx-font-weight: bold;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Doctor Workload Table -->
+    <Label text="Doctor Workload" style="-fx-text-fill: #a0aec0; -fx-font-size: 15; -fx-font-weight: bold;"/>
+    <TableView fx:id="workloadTable" VBox.vgrow="ALWAYS"
+               style="-fx-background-color: #252840; -fx-border-color: #2a2f4a; -fx-border-radius: 8; -fx-background-radius: 8;">
+        <columns>
+            <TableColumn fx:id="colDoctor"     text="Doctor"      prefWidth="180"/>
+            <TableColumn fx:id="colSpec"       text="Spec."       prefWidth="150"/>
+            <TableColumn fx:id="colDept"       text="Dept."       prefWidth="130"/>
+            <TableColumn fx:id="colTotal"      text="Total"       prefWidth="80"/>
+            <TableColumn fx:id="colCompleted"  text="Completed"   prefWidth="100"/>
+            <TableColumn fx:id="colCancelled"  text="Cancelled"   prefWidth="100"/>
+            <TableColumn fx:id="colRating"     text="Avg Rating"  prefWidth="100"/>
+        </columns>
+    </TableView>
+</VBox>

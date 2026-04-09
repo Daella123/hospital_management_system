@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.daella.hospital.controller.PatientController"
+      spacing="16" style="-fx-background-color: #1a1d2e;">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="16">
+        <Label text="👤 Patient Management" style="-fx-text-fill: #e2e8f0; -fx-font-size: 22; -fx-font-weight: bold;"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="searchField" promptText="🔍  Search by name…"
+                   style="-fx-background-color: #252840; -fx-text-fill: #e2e8f0; -fx-prompt-text-fill: #4a5080; -fx-border-color: #3a3f62; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 14; -fx-pref-width: 240;"
+                   onKeyReleased="#onSearch"/>
+        <Button text="＋ Add Patient" onAction="#onAddPatient"
+                style="-fx-background-color: #4fc3f7; -fx-text-fill: #12152a; -fx-font-weight: bold; -fx-padding: 8 18; -fx-border-radius: 6; -fx-background-radius: 6; -fx-cursor: hand;"/>
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="patientTable" VBox.vgrow="ALWAYS"
+               style="-fx-background-color: #252840; -fx-border-color: #2a2f4a; -fx-border-radius: 8; -fx-background-radius: 8;">
+        <columns>
+            <TableColumn fx:id="colId"        text="ID"         prefWidth="55"/>
+            <TableColumn fx:id="colFirstName" text="First Name" prefWidth="120"/>
+            <TableColumn fx:id="colLastName"  text="Last Name"  prefWidth="120"/>
+            <TableColumn fx:id="colDob"       text="DOB"        prefWidth="110"/>
+            <TableColumn fx:id="colGender"    text="Gender"     prefWidth="85"/>
+            <TableColumn fx:id="colBlood"     text="Blood"      prefWidth="70"/>
+            <TableColumn fx:id="colPhone"     text="Phone"      prefWidth="130"/>
+            <TableColumn fx:id="colEmail"     text="Email"      prefWidth="200"/>
+            <TableColumn fx:id="colActions"   text="Actions"    prefWidth="170"/>
+        </columns>
+    </TableView>
+
+    <!-- Status bar -->
+    <HBox>
+        <Label fx:id="statusLabel" text="" style="-fx-text-fill: #4fc3f7; -fx-font-size: 12;"/>
+    </HBox>
+</VBox>

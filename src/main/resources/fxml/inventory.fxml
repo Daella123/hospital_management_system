@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.daella.hospital.controller.InventoryController"
+      spacing="16" style="-fx-background-color: #1a1d2e;">
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="🏪 Medical Inventory" style="-fx-text-fill: #e2e8f0; -fx-font-size: 22; -fx-font-weight: bold;"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <CheckBox fx:id="lowStockOnly" text="Low Stock Only" onAction="#onLowStockFilter"
+                  style="-fx-text-fill: #f6ad55;"/>
+        <TextField fx:id="searchField" promptText="🔍  Search item…"
+                   style="-fx-background-color: #252840; -fx-text-fill: #e2e8f0; -fx-prompt-text-fill: #4a5080; -fx-border-color: #3a3f62; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8 14; -fx-pref-width: 200;"
+                   onKeyReleased="#onSearch"/>
+        <Button text="＋ Add Item" onAction="#onAddItem"
+                style="-fx-background-color: #f6ad55; -fx-text-fill: #12152a; -fx-font-weight: bold; -fx-padding: 8 18; -fx-border-radius: 6; -fx-background-radius: 6; -fx-cursor: hand;"/>
+    </HBox>
+
+    <TableView fx:id="inventoryTable" VBox.vgrow="ALWAYS"
+               style="-fx-background-color: #252840; -fx-border-color: #2a2f4a; -fx-border-radius: 8; -fx-background-radius: 8;">
+        <columns>
+            <TableColumn fx:id="colId"       text="ID"           prefWidth="55"/>
+            <TableColumn fx:id="colName"     text="Item Name"    prefWidth="200"/>
+            <TableColumn fx:id="colCategory" text="Category"     prefWidth="120"/>
+            <TableColumn fx:id="colQty"      text="Qty"          prefWidth="70"/>
+            <TableColumn fx:id="colUnit"     text="Unit"         prefWidth="80"/>
+            <TableColumn fx:id="colPrice"    text="Unit Price"   prefWidth="100"/>
+            <TableColumn fx:id="colExpiry"   text="Expiry"       prefWidth="110"/>
+            <TableColumn fx:id="colStatus"   text="Stock Status" prefWidth="120"/>
+            <TableColumn fx:id="colActions"  text="Actions"      prefWidth="150"/>
+        </columns>
+    </TableView>
+
+    <HBox>
+        <Label fx:id="statusLabel" text="" style="-fx-text-fill: #f6ad55; -fx-font-size: 12;"/>
+    </HBox>
+</VBox>

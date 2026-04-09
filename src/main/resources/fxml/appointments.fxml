@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.daella.hospital.controller.AppointmentController"
+      spacing="16" style="-fx-background-color: #1a1d2e;">
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="📅 Appointment Scheduling" style="-fx-text-fill: #e2e8f0; -fx-font-size: 22; -fx-font-weight: bold;"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="statusFilter" promptText="All Statuses"
+                  style="-fx-background-color: #252840; -fx-text-fill: #e2e8f0; -fx-pref-width: 160;"
+                  onAction="#onStatusFilter"/>
+        <Button text="＋ Schedule" onAction="#onAddAppointment"
+                style="-fx-background-color: #ce93d8; -fx-text-fill: #12152a; -fx-font-weight: bold; -fx-padding: 8 18; -fx-border-radius: 6; -fx-background-radius: 6; -fx-cursor: hand;"/>
+    </HBox>
+
+    <TableView fx:id="appointmentTable" VBox.vgrow="ALWAYS"
+               style="-fx-background-color: #252840; -fx-border-color: #2a2f4a; -fx-border-radius: 8; -fx-background-radius: 8;">
+        <columns>
+            <TableColumn fx:id="colId"      text="ID"          prefWidth="55"/>
+            <TableColumn fx:id="colDate"    text="Date"        prefWidth="110"/>
+            <TableColumn fx:id="colTime"    text="Time"        prefWidth="80"/>
+            <TableColumn fx:id="colPatient" text="Patient"     prefWidth="160"/>
+            <TableColumn fx:id="colDoctor"  text="Doctor"      prefWidth="160"/>
+            <TableColumn fx:id="colDept"    text="Department"  prefWidth="130"/>
+            <TableColumn fx:id="colReason"  text="Reason"      prefWidth="180"/>
+            <TableColumn fx:id="colStatus"  text="Status"      prefWidth="110"/>
+            <TableColumn fx:id="colActions" text="Actions"     prefWidth="160"/>
+        </columns>
+    </TableView>
+
+    <HBox>
+        <Label fx:id="statusLabel" text="" style="-fx-text-fill: #ce93d8; -fx-font-size: 12;"/>
+    </HBox>
+</VBox>

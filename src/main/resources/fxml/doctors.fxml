@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.daella.hospital.controller.DoctorController"
+      spacing="16" style="-fx-background-color: #1a1d2e;">
+
+    <HBox alignment="CENTER_LEFT" spacing="16">
+        <Label text="🩺 Doctor Management" style="-fx-text-fill: #e2e8f0; -fx-font-size: 22; -fx-font-weight: bold;"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="deptFilter" promptText="All Departments"
+                  style="-fx-background-color: #252840; -fx-text-fill: #e2e8f0; -fx-pref-width: 180;"
+                  onAction="#onDeptFilter"/>
+        <Button text="＋ Add Doctor" onAction="#onAddDoctor"
+                style="-fx-background-color: #81c784; -fx-text-fill: #12152a; -fx-font-weight: bold; -fx-padding: 8 18; -fx-border-radius: 6; -fx-background-radius: 6; -fx-cursor: hand;"/>
+    </HBox>
+
+    <TableView fx:id="doctorTable" VBox.vgrow="ALWAYS"
+               style="-fx-background-color: #252840; -fx-border-color: #2a2f4a; -fx-border-radius: 8; -fx-background-radius: 8;">
+        <columns>
+            <TableColumn fx:id="colId"     text="ID"             prefWidth="55"/>
+            <TableColumn fx:id="colName"   text="Full Name"      prefWidth="180"/>
+            <TableColumn fx:id="colSpec"   text="Specialization" prefWidth="180"/>
+            <TableColumn fx:id="colDept"   text="Department"     prefWidth="150"/>
+            <TableColumn fx:id="colPhone"  text="Phone"          prefWidth="130"/>
+            <TableColumn fx:id="colEmail"  text="Email"          prefWidth="200"/>
+            <TableColumn fx:id="colActive" text="Active"         prefWidth="70"/>
+            <TableColumn fx:id="colActions" text="Actions"       prefWidth="150"/>
+        </columns>
+    </TableView>
+
+    <HBox>
+        <Label fx:id="statusLabel" text="" style="-fx-text-fill: #81c784; -fx-font-size: 12;"/>
+    </HBox>
+</VBox>
